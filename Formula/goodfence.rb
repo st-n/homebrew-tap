@@ -2,8 +2,8 @@ class Goodfence < Formula
   desc "Policy gate stopping coding agents from weakening repo tests, linters, or rules"
   homepage "https://github.com/st-n/goodfence"
   # The release source archive (sdist). Its SHA-256 matches the attested SHA256SUMS.txt.
-  url "https://github.com/st-n/goodfence/releases/download/v0.14.1/goodfence-0.14.1.tar.gz"
-  sha256 "4db0509d39167661b6897fc532218f1b4d036d29cc5a47379055f866518de49c"
+  url "https://github.com/st-n/goodfence/releases/download/v0.14.2/goodfence-0.14.2.tar.gz"
+  sha256 "9e719ee6fb12ee704d2a9d9cf0a4e913ecacb82d55852db4aaa7ee707b00a661"
   license "Apache-2.0"
 
   depends_on "python@3.13"
@@ -13,8 +13,8 @@ class Goodfence < Formula
   on_macos do
     on_arm do
       resource "goodfence-native" do
-        url "https://github.com/st-n/goodfence/releases/download/v0.14.1/goodfence-0.14.1-macos-arm64.tar.gz"
-        sha256 "60997f3ec5f3a5e964f1dbdf873d51c14f4301ce2d0458560435e06b6043d143"
+        url "https://github.com/st-n/goodfence/releases/download/v0.14.2/goodfence-0.14.2-macos-arm64.tar.gz"
+        sha256 "249877f279f2879668d5ab3ea6f4f8ad22637a79bce6d9d6c5020fe2d9fe44aa"
       end
     end
   end
@@ -22,14 +22,14 @@ class Goodfence < Formula
   on_linux do
     on_intel do
       resource "goodfence-native" do
-        url "https://github.com/st-n/goodfence/releases/download/v0.14.1/goodfence-0.14.1-linux-x64.tar.gz"
-        sha256 "1ad018e65ff0629cad6436f0eb844c218f7c555007018e68c741ec866498548f"
+        url "https://github.com/st-n/goodfence/releases/download/v0.14.2/goodfence-0.14.2-linux-x64.tar.gz"
+        sha256 "9cd82e0d23b9d46d990e4c05ceb977f6854a3e1208eebbc7de93bc8967d5e53f"
       end
     end
     on_arm do
       resource "goodfence-native" do
-        url "https://github.com/st-n/goodfence/releases/download/v0.14.1/goodfence-0.14.1-linux-arm64.tar.gz"
-        sha256 "a772b40240bf40fb139a454a84b2b8ccd7fda9139b2da0d0854420368c15c793"
+        url "https://github.com/st-n/goodfence/releases/download/v0.14.2/goodfence-0.14.2-linux-arm64.tar.gz"
+        sha256 "e8555f40752ee2cb27604eb85badca1f6ae5244589485ce04b95b4310d58195a"
       end
     end
   end
