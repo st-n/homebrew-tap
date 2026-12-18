@@ -1,8 +1,7 @@
 class Goodfence < Formula
   desc "Policy gate stopping coding agents from weakening repo tests, linters, or rules"
   homepage "https://github.com/st-n/goodfence"
-  # The release source archive (sdist). Its SHA-256 is the attested one from SHA256SUMS.txt.
-  # The @@...@@ tokens are filled by homebrew/stage_formula.py from the attested release files; they never ship.
+  # The release source archive (sdist). Its SHA-256 matches the attested SHA256SUMS.txt.
   url "https://github.com/st-n/goodfence/releases/download/v0.14.1/goodfence-0.14.1.tar.gz"
   sha256 "4db0509d39167661b6897fc532218f1b4d036d29cc5a47379055f866518de49c"
   license "Apache-2.0"
@@ -80,6 +79,9 @@ class Goodfence < Formula
   test do
     version_line = "goodfence #{version}"
     assert_match version_line, shell_output("#{bin}/goodfence --version")
+    if (bin/"goodfence-native").exist?
+      assert_match version_line, shell_output("#{bin}/goodfence-native --version")
+    end
 
     # A hostile ./goodfence/ package in the current directory must never be imported.
     (testpath/"goodfence").mkpath
@@ -109,7 +111,7 @@ class Goodfence < Formula
       assert_match "#{opt_libexec}/bin/python3.13", stop
       refute_match "/Cellar/", stop
 
-      shell_output("#{bin}/goodfence doctor", 0..1)
+      assert_match "package: goodfence=#{version}", shell_output("#{bin}/goodfence doctor --install")
     end
   end
 end
